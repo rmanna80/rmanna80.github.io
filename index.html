@@ -4,81 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ryan Manna</title>
-<meta name="claude:search" content="A personal portfolio website for a software, security and embedded systems engineer. Visitors browse featured projects, switch the page between software, security and embedded views, and read experience, skills, education and contact details. Dark night-sky design with an animated orbit diagram whose satellites are labeled with project names. Also called a resume site, personal homepage or engineering portfolio.">
+<meta name="claude:search" content="A personal portfolio website for a software, security and embedded systems engineer. Visitors spin past a detailed dotted 3D globe whose orbiting satellites are the projects, switch the page between software, security and embedded views, and read color-coded project cards with small system diagrams, experience, skills and contact details. Dark mission-control style. Also called a resume site, personal homepage or engineering portfolio.">
 <meta name="description" content="Ryan Manna: software, security and embedded engineer. Autonomy software flown in PX4 simulation, security tools for Windows and Linux, App Store apps, local-first AI and BLE/NFC hardware.">
 <meta property="og:title" content="Ryan Manna — Software, security and embedded engineer">
 <meta property="og:description" content="Autonomy software flown in PX4 simulation, security tools for Windows and Linux, App Store apps, local-first AI and BLE/NFC hardware.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07080b;--panel:#101217;--panel2:#151821;--line:#232733;--ink:#eef0f4;--mute:#a0a7b4;--acc:#4f7dff;--acc2:#89a8ff;--band:#2346c9}
+:root{color-scheme:dark;--bg:#06070b;--panel:#0f1117;--panel2:#141824;--line:#232a3a;--ink:#eef1f6;--mute:#a1a9b8;--acc:#4f7dff;--acc2:#93b2ff;--band:#2346c9;--sw:#6d98ff;--sec:#ff6b57;--emb:#2fd5c1}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,"Arial Narrow",system-ui,sans-serif;font-stretch:112%;line-height:1.05;margin:0;font-weight:700;letter-spacing:-0.01em}
 a{color:var(--acc2);text-underline-offset:3px}a:hover{color:#fff}
 :focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-radius:6px}
-.band{padding-block:clamp(36px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--mute);max-width:62ch;margin:12px 0 0}
+.dot-s{--c:var(--sw)}.dot-c{--c:var(--sec)}.dot-e{--c:var(--emb)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:10;background:rgba(7,8,11,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:none}
-nav .me{font-family:Archivo,sans-serif;font-stretch:115%;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
-nav .links{display:flex;gap:4px 20px;flex-wrap:wrap}
-nav .links a{color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0}
+nav{position:sticky;top:0;z-index:20;background:rgba(6,7,11,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:6px 28px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav .me{font-family:Archivo,sans-serif;font-stretch:115%;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto;padding:8px 0}
+nav .links{display:flex;gap:2px 22px;flex-wrap:wrap}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 0;border-bottom:2px solid transparent}
 nav .links a:hover{color:var(--ink)}
+nav .links a[aria-current=true]{color:var(--ink);border-color:var(--acc)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
 .btn:hover{border-color:var(--acc);color:#fff}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.pri:hover{background:#6690ff}
-@media(max-width:560px){nav .links{display:none}}
+@media(max-width:640px){nav .gh{display:none}nav .links{order:3;width:100%;gap:2px 18px}}
 </style>
 <nav aria-label="Main">
-  <div class="wrap">
+  <div class="in">
     <a class="me" href="#top">Ryan Manna</a>
     <div class="links">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#work">Work</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </div>
-    <a class="btn" href="https://github.com/rmanna80">GitHub</a>
+    <a class="btn gh" href="https://github.com/rmanna80">GitHub</a>
   </div>
 </nav>
 
 <style>
-#top{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 78% 40%,#0f1a3a 0%,#080b14 55%,var(--bg) 100%)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
-@media(min-width:940px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
-.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+#top{position:relative;overflow:hidden;background:radial-gradient(70% 80% at 80% 35%,#13265e 0%,rgba(9,14,32,.6) 45%,transparent 70%),radial-gradient(50% 60% at 95% 95%,rgba(47,213,193,.10),transparent 70%),radial-gradient(60% 60% at 0% 0%,rgba(79,125,255,.10),transparent 60%),var(--bg);padding-top:clamp(28px,4vw,64px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 48px;align-items:center}
+@media(min-width:980px){.hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
+.hero h1{font-size:clamp(42px,6.2vw,68px);font-weight:800}
 .hero .role{font-family:Archivo,sans-serif;font-stretch:105%;font-size:clamp(20px,2.4vw,26px);font-weight:500;color:var(--acc2);margin:10px 0 0;line-height:1.25}
-.hero .intro{font-size:17px;color:#cfd4dd;max-width:56ch;margin:20px 0 0;min-height:5.2em}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.views{margin-top:30px}
+.hero .intro{font-size:17px;color:#d3d8e2;max-width:56ch;margin:20px 0 0;min-height:5.2em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.views{margin-top:28px}
 .views p{margin:0 0 8px;font-size:14px;color:var(--mute)}
-.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.seg button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:transparent;color:var(--mute);cursor:pointer}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:rgba(15,17,23,.8)}
+.seg button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:transparent;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.seg button i{width:9px;height:9px;border-radius:50%;background:var(--c,#fff)}
 .seg button:hover{color:var(--ink)}
-.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
-.sky{width:100%;max-width:640px;margin-inline:auto;display:block}
-.sky svg{width:100%;height:auto;display:block;overflow:visible}
-.sky .cap{font-size:13px;color:var(--mute);text-align:center;margin:4px 0 0}
-.sat{cursor:pointer}
-.sat text{font:600 17px Inter,system-ui,sans-serif;fill:#dfe5f1;paint-order:stroke;stroke:#07080b;stroke-width:5px;stroke-linejoin:round}
-.sat .dot{fill:#fff}
-.sat .halo{fill:var(--acc);opacity:.28}
-.sat.on .dot{fill:var(--acc2)}
-.sat.off{opacity:.32}
-.sat:hover text,.sat:focus-visible text{fill:#fff}
-.sat:focus{outline:none}
-@media(max-width:600px){.sat text{font-size:24px;stroke-width:6px}.sat .dot{r:7px}.seg{display:grid;grid-template-columns:1fr 1fr;width:100%}}
-.sat:focus-visible .halo{opacity:.7}
+.seg button[aria-pressed=true]{background:#1d2333;color:#fff;box-shadow:inset 0 0 0 1px var(--c,var(--acc))}
+@media(max-width:600px){.seg{display:grid;grid-template-columns:1fr 1fr;width:100%}.sky{aspect-ratio:1/1.22}}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px 22px;margin:30px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.glance dt{font-size:13px;color:var(--mute)}
+.glance dd{margin:3px 0 0;font-weight:600;font-size:15px;line-height:1.4}
+.sky{position:relative;width:100%;max-width:660px;margin:0 auto;aspect-ratio:1/1.08}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.hud{position:absolute;inset:0;pointer-events:none;font:500 12.5px "JetBrains Mono",ui-monospace,monospace;color:#b9c6e6}
+.hud .tl{position:absolute;top:6px;left:6px;display:grid;gap:2px}
+.hud .tl b{color:#fff;font-weight:500}
+.hud .br{position:absolute;right:4px;bottom:4px;left:auto;max-width:min(300px,78%);pointer-events:auto;text-decoration:none;color:var(--ink);background:rgba(10,13,22,.82);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;font-family:Inter,system-ui,sans-serif}
+.hud .br:hover{border-color:var(--acc)}
+.hud .br .k{font:500 12px "JetBrains Mono",ui-monospace,monospace;color:var(--c,var(--acc2))}
+.hud .br b{font-family:Archivo,sans-serif;font-stretch:110%;font-size:18px;line-height:1.2}
+.hud .br span:last-child{font-size:13.5px;color:var(--mute)}
+.skycap{font-size:13px;color:var(--mute);text-align:center;margin:10px 0 0}
 </style>
 <header id="top" class="band">
   <div class="wrap hero">
@@ -94,45 +99,27 @@ nav .links a:hover{color:var(--ink)}
       <div class="views">
         <p id="views-label">Show my work for</p>
         <div class="seg" role="group" aria-labelledby="views-label">
-          <button type="button" id="v-all" data-v="all" aria-pressed="true">All</button>
-          <button type="button" id="v-software" data-v="software" aria-pressed="false">Software</button>
-          <button type="button" id="v-security" data-v="security" aria-pressed="false">Security</button>
-          <button type="button" id="v-embedded" data-v="embedded" aria-pressed="false">Embedded and flight</button>
+          <button type="button" id="v-all" data-v="all" aria-pressed="true">All work</button>
+          <button type="button" id="v-software" data-v="software" class="dot-s" aria-pressed="false"><i></i>Software</button>
+          <button type="button" id="v-security" data-v="security" class="dot-c" aria-pressed="false"><i></i>Security</button>
+          <button type="button" id="v-embedded" data-v="embedded" class="dot-e" aria-pressed="false"><i></i>Embedded and flight</button>
         </div>
       </div>
+      <dl class="glance">
+        <div><dt>Looking for</dt><dd>Software, security, embedded and flight software roles</dd></div>
+        <div><dt>Based in</dt><dd>North Carolina and New York, open to relocating</dd></div>
+        <div><dt>Graduating</dt><dd>M.S. Business Analytics, Elon, December 2026</dd></div>
+      </dl>
     </div>
-    <figure class="sky" style="margin:0">
-      <svg id="orbits" viewBox="0 0 640 600" role="img" aria-label="Diagram of a planet circled by satellites, each labeled with one of Ryan's projects">
-        <defs>
-          <radialGradient id="pl" cx="36%" cy="30%" r="75%">
-            <stop offset="0" stop-color="#2f56b8"/>
-            <stop offset=".55" stop-color="#11204a"/>
-            <stop offset="1" stop-color="#060a16"/>
-          </radialGradient>
-          <radialGradient id="atm" cx="50%" cy="50%" r="50%">
-            <stop offset=".78" stop-color="#4f7dff" stop-opacity="0"/>
-            <stop offset=".9" stop-color="#4f7dff" stop-opacity=".22"/>
-            <stop offset="1" stop-color="#4f7dff" stop-opacity="0"/>
-          </radialGradient>
-          <clipPath id="pc"><circle cx="320" cy="300" r="118"/></clipPath>
-        </defs>
-        <g id="stars"></g>
-        <g id="back"></g>
-        <circle cx="320" cy="300" r="146" fill="url(#atm)"/>
-        <circle cx="320" cy="300" r="118" fill="url(#pl)"/>
-        <g clip-path="url(#pc)" fill="none" stroke="#9db6ff" stroke-opacity=".13" stroke-width="1.2">
-          <ellipse cx="320" cy="300" rx="118" ry="30"/>
-          <ellipse cx="320" cy="250" rx="106" ry="24"/>
-          <ellipse cx="320" cy="350" rx="106" ry="24"/>
-          <ellipse cx="320" cy="300" rx="40" ry="118"/>
-          <ellipse cx="320" cy="300" rx="84" ry="118"/>
-          <circle cx="410" cy="345" r="150" fill="#03050c" fill-opacity=".45" stroke="none"/>
-        </g>
-        <path d="M222 236 A118 118 0 0 1 356 188" fill="none" stroke="#9db6ff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-        <g id="front"></g>
-        <g id="sats"></g>
-      </svg>
-      <figcaption class="cap">Each satellite is a project. Select one to jump to it.</figcaption>
+    <figure style="margin:0">
+      <div class="sky" id="sky">
+        <canvas id="globe" role="img" aria-label="A rotating dotted globe circled by satellites, each labeled with one of Ryan's projects and colored by the kind of role it fits"></canvas>
+        <div class="hud">
+          <div class="tl"><span>UTC <b id="clock">--:--:--</b></span><span>Tracking <b>10</b> projects</span></div>
+          <a class="br" id="readout" href="#p-aegis"><span class="k" id="ro-kind">Embedded and flight · Software</span><b id="ro-name">AEGIS ONE</b><span id="ro-status">Autonomous drone research platform</span></a>
+        </div>
+      </div>
+      <figcaption class="skycap">Each satellite is a project, colored by the kind of role it fits. Select one to jump to it.</figcaption>
     </figure>
   </div>
 </header>
@@ -153,44 +140,76 @@ nav .links a:hover{color:var(--ink)}
 </section>
 
 <style>
-#work h2,#experience h2,#skills h2,#more h2,#contact h2{font-size:clamp(32px,4vw,48px)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:32px}
-@media(min-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:12px}
+#work h2,#approach h2,#experience h2,#skills h2,#more h2,#contact h2{font-size:clamp(32px,4vw,48px)}
+.index{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:26px 0 0;scrollbar-width:thin}
+.index a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500}
+.index a i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.index a:hover{border-color:var(--c)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px}
+@media(min-width:880px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);pointer-events:none}
 .card h3{font-size:clamp(24px,2.6vw,30px)}
-.card .kind{margin:0;color:var(--acc2);font-weight:600;font-size:15.5px}
+.card .kind{margin:0;color:var(--c);font-weight:600;font-size:15.5px}
 .card .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
 .card .meta .st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute);margin-right:7px;vertical-align:1px}
-.card .meta .st.live::before{background:var(--acc2)}
+.card .meta .st.live::before{background:var(--emb)}
 .card p{margin:0}
 .card ul{margin:0;padding-left:1.15em;display:grid;gap:7px}
-.card li::marker{color:var(--acc)}
+.card li::marker{color:var(--c)}
+.flow{margin:2px 0 0}
+.flow small{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.flow ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow li{font-size:13.5px;line-height:1.3;padding:6px 10px;border-radius:8px;background:var(--panel2);border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+.flow li.ar{background:none;border:0;padding:0 1px;color:var(--c)}
 .card .stack{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
 .card .stack b{color:var(--ink);font-weight:600}
 .card .foot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14.5px}
+.card .foot .pv{color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags i{font-style:normal;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
-.tags i.on{border-color:var(--acc);color:#fff;background:rgba(79,125,255,.18)}
-@media(min-width:860px){
-  .card.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px 40px;background:var(--panel2)}
-  .card.lead .l{display:flex;flex-direction:column;gap:12px}
+.tags i{font-style:normal;font-size:13px;padding:3px 10px 3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.tags i::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tags i.on{border-color:var(--c);color:#fff}
+@media(min-width:880px){
+  .card.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px 40px;background:var(--panel2)}
   .card.lead h3{font-size:clamp(30px,3.2vw,40px)}
+  .card.lead .flow li{background:var(--panel)}
 }
 .card .l,.card .r{display:flex;flex-direction:column;gap:12px}
-.note{font-size:14px;color:var(--mute);margin-top:18px}
 </style>
 <section id="work" class="band">
   <div class="wrap">
     <h2>Selected work</h2>
-    <p class="lede" id="work-lede">Ten projects I designed and built, ordered for the view you picked above. Links go to public code or live sites; private repositories are noted.</p>
+    <p class="lede">Ten projects, ordered for the view you picked above. Each one shows how its parts fit together. Links go to public code or live sites.</p>
+    <nav class="index" id="index" aria-label="Project index"></nav>
     <div class="grid" id="cards"></div>
   </div>
 </section>
 
 <style>
-#more{background:#0b0d12;border-block:1px solid var(--line)}
+#approach{background:linear-gradient(180deg,#0a0e1a,#070910);border-block:1px solid var(--line)}
+.ap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:30px}
+.ap div{padding:24px;border-radius:16px;background:rgba(20,24,36,.7);border:1px solid var(--line)}
+.ap h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.ap h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ap p{margin:10px 0 0;color:#cfd5e0}
+.ap a{font-weight:500}
+</style>
+<section id="approach" class="band">
+  <div class="wrap">
+    <h2>How I build</h2>
+    <p class="lede">Three habits that show up across everything above.</p>
+    <div class="ap">
+      <div class="dot-s"><h3><i></i>Prove it with tests</h3><p>A security fix in <a href="#p-comeback">Comeback</a> was proven with adversarial tests in CI, one set of test vectors checks <a href="#p-threshold">Threshold</a>'s logic in three languages, and <a href="#p-aegis">AEGIS ONE</a>'s missions are verified against the real PX4 flight stack in simulation.</p></div>
+      <div class="dot-c"><h3><i></i>Keep data where it belongs</h3><p><a href="#p-angel">Angel</a>, <a href="#p-sentinel">Sentinel</a> and <a href="#p-nexus">NEXUS</a> do their sensitive work on the user's own hardware. Sentinel lists every request that leaves the machine, and NEXUS hash-chains its evidence trail so tampering shows.</p></div>
+      <div class="dot-e"><h3><i></i>Leave the decision to a person</h3><p>Heat-source candidates in <a href="#p-aegis">AEGIS ONE</a> wait for the operator, <a href="#p-nexus">NEXUS</a> cites every finding for an investigator to review, and <a href="#p-detail">Detail</a>'s staffing plans go to a commander for approval.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
 .mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:28px}
-.mini div{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.mini div{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
 .mini b{display:block;font-family:Archivo,sans-serif;font-stretch:110%;font-size:19px;line-height:1.2}
 .mini p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .mini a,.mini .pv{font-size:14.5px;display:inline-block;margin-top:8px}.mini .pv{color:var(--mute)}
@@ -214,7 +233,8 @@ nav .links a:hover{color:var(--ink)}
 </section>
 
 <style>
-.two{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 56px;margin-top:28px}
+#experience{background:#0a0c12;border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 56px;margin-top:30px}
 @media(min-width:900px){.two{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 .job h3{font-size:clamp(24px,2.6vw,30px)}
 .job .when{color:var(--mute);font-size:15px;margin:8px 0 0}
@@ -261,50 +281,53 @@ nav .links a:hover{color:var(--ink)}
 </section>
 
 <style>
-#skills{background:#0b0d12;border-block:1px solid var(--line)}
 .sk{display:grid;grid-template-columns:minmax(0,1fr);margin-top:28px;border-top:1px solid var(--line)}
-.sk div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
-@media(min-width:760px){.sk div{grid-template-columns:220px minmax(0,1fr)}}
-.sk b{font-family:Archivo,sans-serif;font-stretch:110%;font-size:18px}
-.sk span{color:#cfd4dd}
+.sk>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 32px;padding:18px 0;border-bottom:1px solid var(--line)}
+@media(min-width:780px){.sk>div{grid-template-columns:230px minmax(0,1fr)}}
+.sk b{font-family:Archivo,sans-serif;font-stretch:110%;font-size:18px;display:flex;align-items:center;gap:10px}
+.sk b i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--acc2))}
+.sk span{color:#d3d8e2}
+.sk em{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:4px}
 </style>
 <section id="skills" class="band">
   <div class="wrap">
     <h2>Skills</h2>
+    <p class="lede">Each group links to the projects where you can see it in use.</p>
     <div class="sk">
-      <div><b>Languages</b><span>Python, C, C++, TypeScript and JavaScript, SQL, Bash, PowerShell, Assembly</span></div>
-      <div><b>Autonomy and embedded</b><span>PX4 software-in-the-loop, MAVSDK, Gazebo, STM32 (ARM Cortex-M), nRF52832, BLE, NFC, Raspberry Pi, KiCad PCB layout, ERC and DRC, Gerber output</span></div>
-      <div><b>Security</b><span>Vulnerability assessment and prioritization, configuration hardening, detection rules, CVSS v3.1, CISA KEV, EPSS, MITRE ATT&amp;CK, OSINT, audit logging, Nmap, TLS inspection, Flipper Zero</span></div>
-      <div><b>Software and data</b><span>FastAPI, React, Next.js, React Native (Expo), REST, WebSockets, PostgreSQL, SQLite, Supabase, Docker, GitHub Actions, pytest</span></div>
-      <div><b>AI and computing</b><span>Local LLMs with Ollama, retrieval-augmented generation, ChromaDB, scikit-learn, pandas, NumPy, NVML GPU telemetry, simulation</span></div>
-      <div><b>Systems</b><span>Linux (Ubuntu, Kali, WSL), Windows and Windows Event Logs, TCP/IP, networking</span></div>
+      <div><b><i></i>Languages</b><span>Python, C, C++, TypeScript and JavaScript, SQL, Bash, PowerShell, Assembly</span></div>
+      <div class="dot-e"><b><i></i>Autonomy and embedded</b><span>PX4 software-in-the-loop, MAVSDK, Gazebo, STM32 (ARM Cortex-M), nRF52832, BLE, NFC, Raspberry Pi, KiCad PCB layout, ERC and DRC, Gerber output<em>Shown in <a href="#p-aegis">AEGIS ONE</a>, <a href="#p-pen">Smart pen</a>, <a href="#p-orbit">ORBIT Live</a>, <a href="#p-ueic">UEIC</a></em></span></div>
+      <div class="dot-c"><b><i></i>Security</b><span>Vulnerability assessment and prioritization, configuration hardening, detection rules, CVSS v3.1, CISA KEV, EPSS, MITRE ATT&amp;CK, OSINT, audit logging, Nmap, TLS inspection, Flipper Zero<em>Shown in <a href="#p-sentinel">Sentinel</a>, <a href="#p-nexus">NEXUS</a>, <a href="#p-angel">Angel</a>, <a href="#experience">the police department internship</a></em></span></div>
+      <div class="dot-s"><b><i></i>Software and data</b><span>FastAPI, React, Next.js, React Native (Expo), REST, WebSockets, PostgreSQL, SQLite, Supabase, Docker, GitHub Actions, pytest<em>Shown in <a href="#p-comeback">Comeback</a>, <a href="#p-detail">Detail</a>, <a href="#p-threshold">Threshold</a>, <a href="#p-nexus">NEXUS</a></em></span></div>
+      <div class="dot-s"><b><i></i>AI and computing</b><span>Local LLMs with Ollama, retrieval-augmented generation, ChromaDB, scikit-learn, pandas, NumPy, NVML GPU telemetry, simulation<em>Shown in <a href="#p-angel">Angel</a>, <a href="#p-nexus">NEXUS</a>, <a href="#p-ueic">UEIC</a></em></span></div>
+      <div class="dot-c"><b><i></i>Systems</b><span>Linux (Ubuntu, Kali, WSL), Windows and Windows Event Logs, TCP/IP, networking<em>Shown in <a href="#p-sentinel">Sentinel</a>, <a href="#p-ueic">UEIC</a></em></span></div>
     </div>
   </div>
 </section>
 
 <style>
-.ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:0}
-.ed .card h3{font-size:24px}
+.ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.ed .c{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.4vw,28px)}
+.ed h3{font-size:24px;margin-bottom:14px}
 .ed dl{margin:0;display:grid;gap:12px}
 .ed dt{font-weight:600}
 .ed dd{margin:2px 0 0;color:var(--mute)}
 </style>
-<section class="band" aria-label="Education and leadership" style="padding-top:clamp(36px,6vw,88px)">
+<section class="band" aria-label="Education and leadership" style="padding-top:0">
   <div class="wrap ed">
-    <div class="card">
+    <div class="c">
       <h3>Elon University</h3>
       <dl>
         <div><dt>M.S., Business Analytics</dt><dd>December 2026 · GPA 4.0</dd></div>
         <div><dt>B.A., Computer Science</dt><dd>December 2024 · GPA 3.7</dd></div>
       </dl>
     </div>
-    <div class="card">
+    <div class="c">
       <h3>Certification</h3>
       <dl>
         <div><dt>CompTIA Security+</dt><dd>In progress · exam scheduled February 2027</dd></div>
       </dl>
     </div>
-    <div class="card">
+    <div class="c">
       <h3>Elon men's soccer</h3>
       <dl>
         <div><dt>NCAA Division I · Team captain</dt><dd>On the roster 2021 to 2026. Captained teams to three regular-season titles and a conference championship while earning both degrees.</dd></div>
@@ -316,7 +339,7 @@ nav .links a:hover{color:var(--ink)}
 <style>
 #contact{background:var(--band);color:#fff}
 #contact .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 56px;align-items:end}
-@media(min-width:900px){#contact .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+@media(min-width:900px){#contact .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
 #contact p{color:#dfe6ff;max-width:52ch;margin:14px 0 0}
 #contact .mail{font-family:Archivo,sans-serif;font-stretch:108%;font-weight:700;font-size:clamp(22px,3.2vw,34px);color:#fff;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.5);overflow-wrap:anywhere}
 #contact .mail:hover{border-color:#fff}
@@ -329,7 +352,7 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
   <div class="wrap">
     <div>
       <h2>Let's talk</h2>
-      <p>Based in North Carolina and New York, and open to relocating anywhere in the U.S. or abroad. The fastest way to reach me is email.</p>
+      <p>I'm graduating in December 2026 and looking for my next team. The fastest way to reach me is email.</p>
     </div>
     <div>
       <a class="mail" href="mailto:rmanna162@gmail.com">rmanna162@gmail.com</a>
@@ -344,27 +367,29 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
 
 <script>
 {
+/* ---------- projects ---------- */
 const P = [
   {id:'aegis', name:'AEGIS ONE', kind:'Autonomous drone research platform', role:'Creator', status:'Phases 0–5 built and verified in simulation', live:true,
    text:'A simulation-first autonomy stack: PX4 software-in-the-loop flight, a typed telemetry and mission backend, and a 3D mission-control dashboard. Built for authorized, non-weapon research such as inspection and search and rescue, with a human operator always in control.',
-   pts:['Flies geofenced, obstacle-checked waypoint missions against PX4 v1.17 from the dashboard: validate, upload, arm, fly, return and land.',
-        'Operator intervention (hold, return, land) is token-gated; unreachable waypoints trigger a hold, and advisory alerts cover link loss, stale data, battery, GNSS and estimator faults.',
-        '3D occupancy mapping from depth, detour planning, and thermal search patterns whose heat-source candidates wait for the operator to decide.',
-        'Several vehicles fly at once with route-conflict checks and a separation monitor; every flight is recorded for synchronized replay.'],
+   flow:['React + Three.js dashboard','FastAPI mission API','MAVSDK','PX4 SITL','Gazebo world'],
+   pts:['Flies geofenced, obstacle-checked waypoint missions against PX4 v1.17 from the dashboard, with token-gated hold, return and land for the operator.',
+        'Advisory alerts for link loss, stale data, battery, GNSS and estimator faults; unreachable waypoints trigger a hold.',
+        '3D occupancy mapping, detour planning, thermal search patterns and multi-vehicle flight with a separation monitor. Every flight can be replayed.'],
    stack:'Python, FastAPI, MAVSDK, PX4 SITL, Gazebo Harmonic, React, Three.js',
    tags:['e','s'], links:[['Code on GitHub','https://github.com/rmanna80/AEGIS-ONE']],
    rank:{all:1,software:3,security:5,embedded:1}},
   {id:'sentinel', name:'Sentinel', kind:'Local-first security platform for Windows and Linux', role:'Co-founder, Sentorin', status:'In active development', live:false,
-   text:'A security assistant that runs on your own machines. It checks configuration, watches event logs, matches installed software against vulnerability data and explains everything in a local dashboard. Nothing leaves the machine unless an integration is turned on, and every outbound request is listed.',
-   pts:['Read-only posture checks such as firewall, Defender, BitLocker, Secure Boot, SMBv1, WDigest and SSH, each finding stored with its evidence and closed only when a re-run no longer reports it.',
-        'Detection rules for brute force, brute force followed by success, log clearing, admin-group changes and protection turned off, with related alerts grouped into incidents.',
-        'Version-aware vulnerability matching through OSV, Microsoft\u2019s update guide and NVD, prioritized with CISA KEV and EPSS.',
-        'Hardened with CSRF protection and audit-log integrity; security and regression tests run on Windows and Linux in GitHub Actions.'],
+   text:'A security assistant that runs on your own machines. It checks configuration, watches event logs, matches installed software against vulnerability data and explains everything in a local dashboard. Every outbound request is listed for the user.',
+   flow:['Read-only agent','Evidence store','Detection and CVE matching','Local dashboard'],
+   pts:['Read-only posture checks such as firewall, Defender, BitLocker, Secure Boot, SMBv1 and SSH, each finding kept with its evidence and closed only when a re-run no longer reports it.',
+        'Detection rules for brute force, log clearing, admin-group changes and disabled protection, with related alerts grouped into incidents.',
+        'Vulnerability matching through OSV, Microsoft\u2019s update guide and NVD, prioritized with CISA KEV and EPSS; CSRF protection, audit-log integrity and CI tests on Windows and Linux.'],
    stack:'Python, FastAPI, SQLAlchemy, Nmap, GitHub Actions',
    tags:['c','s'], links:[['Code on GitHub','https://github.com/rmanna80/Sentinel'],['sentorin.com','https://sentorin.com']],
    rank:{all:2,software:8,security:1,embedded:6}},
   {id:'angel', name:'Angel', kind:'Local-first AI platform for wealth advisors', role:'Co-founder', status:'Validated with financial advisors', live:true,
    text:'Advisors ask questions about a family\u2019s financial documents and get answers with citations, while embeddings and inference run entirely on the firm\u2019s own hardware. Confidential data never needs a cloud model.',
+   flow:['Financial documents','Layout-aware parsing','ChromaDB retrieval','Local LLM (Ollama)','Cited answer'],
    pts:['Retrieval-augmented generation over family financial documents, with every answer cited to its source.',
         'JWT authentication, per-family access isolation, AES-GCM field encryption and audit logging.',
         'Built an accuracy and privacy evaluation harness; traced tax-form failures to the parsing layer and added layout-aware extraction with deterministic Form 1040 reading.'],
@@ -373,6 +398,7 @@ const P = [
    rank:{all:3,software:2,security:3,embedded:7}},
   {id:'comeback', name:'Comeback', kind:'Apps for student-athletes, live on the App Store', role:'Founder, Comeback Technologies LLC', status:'Shipped', live:true,
    text:'Comeback: Injury Recovery and Comeback: Athlete help athletes plan their rehab, training and schedule. I took both from idea to App Store, from the database schema to the store listing.',
+   flow:['Expo app','Supabase auth + Postgres (RLS)','Scheduling engine','AI coaching plans'],
    pts:['Personalized AI coaching plans, in-app subscriptions and a moderated community where athletes share their comeback stories.',
         'A deterministic scheduling engine on a 44-table PostgreSQL schema protected by row-level security.',
         'Validated a security fix with 80 adversarial tests that run automatically in GitHub Actions CI.'],
@@ -380,7 +406,8 @@ const P = [
    tags:['s'], links:[['comeback-app.net','https://comeback-app.net']],
    rank:{all:4,software:1,security:7,embedded:8}},
   {id:'nexus', name:'Sentorin NEXUS', kind:'Investigative evidence analysis, local-first', role:'Co-founder, Sentorin', status:'Engineering prototype', live:false,
-   text:'Turns a case\u2019s photographs, documents, recordings and records into searchable, cross-referenced and cited material, so an investigator finds overlooked details faster. It supports the investigator\u2019s judgement and never decides anything about people. Fictional data only.',
+   text:'Turns a case\u2019s photographs, documents, recordings and records into searchable, cross-referenced and cited material, so an investigator finds overlooked details faster. It never decides anything about people. Fictional data only.',
+   flow:['Evidence intake','Encrypted, hash-chained vault','On-device OCR, vision, speech','Cross-evidence checks','Cited findings'],
    pts:['Evidence vault with SHA-256 write-once originals, per-file envelope encryption, and a hash-chained chain of custody with signed checkpoints.',
         'On-device OCR, object detection, document parsing with page-level provenance and speech-to-text, with no outbound connections.',
         'Cross-evidence checks surface contradictions between statements, timeline gaps and missing items, each cited for human review.'],
@@ -389,6 +416,7 @@ const P = [
    rank:{all:5,software:7,security:2,embedded:9}},
   {id:'orbit', name:'ORBIT Live', kind:'Satellite tracking and mission control', role:'Creator', status:'In development, built on a live-coding stream', live:false,
    text:'I\u2019m building satellite mission control from first principles: two-body mechanics, Two-Line Element data, then SGP4, working through the math before trusting a library with it.',
+   flow:['TLE data','SGP4 propagation','Ground tracks and passes','REST + WebSocket','Live view'],
    pts:['SGP4 propagation from real TLE data, reference-frame conversions and ground tracks.',
         'Pass prediction over ground stations using numerical search, with communication-window and TLE-history checks for orbital anomalies.',
         'REST and WebSocket APIs feed a live visualization.'],
@@ -397,6 +425,7 @@ const P = [
    rank:{all:6,software:6,security:9,embedded:3}},
   {id:'pen', name:'Smart pen and emergency bracelet', kind:'BLE and NFC hardware with its own platform', role:'Co-founder, Sentorin', status:'Prototype', live:false,
    text:'A pen you can find with your phone that opens your business card with a tap, and an officer\u2019s glass-breaker bracelet that shows emergency details only to verified responders, logging every view.',
+   flow:['nRF52832 PCB','BLE beacon firmware','Owner app','Supabase access rules','NFC tap pages'],
    pts:['Designed a compact 11.35 × 8.9 mm double-sided PCB around the nRF52832, balancing RF placement, button-cell battery limits and assembly.',
         'Passed ERC and DRC with zero violations and prepared Gerber files for prototype fabrication.',
         'One platform for both devices: a Supabase backend with tested access rules, an iPhone and Android owner app, and Bluetooth beacon firmware.'],
@@ -405,30 +434,32 @@ const P = [
    rank:{all:7,software:9,security:6,embedded:2}},
   {id:'ueic', name:'UEIC', kind:'GPU energy and cooling research', role:'Researcher', status:'Phases 0–4 complete', live:true,
    text:'Can an AI computing system use less facility energy per successful task by coordinating what it computes with how it is cooled? I built a research platform to measure it.',
+   flow:['RTX 5070 telemetry (NVML)','Calibrated simulator','Pre-registered experiments','Tamper-evident store','Reports + 3D lab'],
    pts:['Built a liquid-cooled accelerator simulator and ran 24 pre-registered experiments comparing nine compute and cooling control policies.',
         'Calibrated power and clock models against RTX 5070 telemetry, then re-ran the affected experiments.',
-        'Tamper-evident, resumable experiment storage, with every metric labelled by provenance, plus an interactive 3D lab.'],
+        'Resumable experiment storage with every metric labelled by provenance, plus an interactive 3D lab.'],
    stack:'Python, NVML, SQLite, FastAPI, Three.js',
    tags:['e','s'], links:[['Code on GitHub','https://github.com/rmanna80/UEIC-Research']],
    rank:{all:8,software:5,security:10,embedded:4}},
   {id:'detail', name:'Sentorin Detail', kind:'Event staffing planner for police', role:'Co-founder, Sentorin', status:'Built at a police chief\u2019s request', live:false,
    text:'Draw a parade route or event area on a map, describe the event, and Detail works out the fewest officers needed by placing each where they watch the most.',
+   flow:['Route drawn on map','OpenStreetMap places','Exact optimizer','Commander approval','Scheduler API'],
    pts:['An exact optimizer finds the fewest foot posts that keep the route and every barricaded side street within an officer\u2019s reach.',
         'Weighs bars, venues and transit from OpenStreetMap by the event\u2019s hours, plus holidays, night hours, weather and past incidents.',
-        'A commander approves the plan, and it flows to Sentorin Scheduler as open shifts through a small API.'],
+        'Approved plans flow to Sentorin Scheduler as open shifts through a small API.'],
    stack:'Python, FastAPI, OpenStreetMap',
    tags:['s'], links:[['Code on GitHub','https://github.com/rmanna80/Sentorin-4U']],
    rank:{all:9,software:4,security:8,embedded:10}},
   {id:'threshold', name:'Threshold', kind:'iPhone and Apple Watch app', role:'Founder, Comeback Technologies LLC', status:'In development', live:false,
    text:'Helps adults pace their drinking and understand next-day recovery, without ever claiming to measure blood alcohol or say someone is safe to drive.',
+   flow:['iPhone + Apple Watch','Shared TypeScript engines','Encrypted on-device data','Optional FastAPI sync'],
    pts:['Deterministic TypeScript engines checked against JSON test vectors shared by the TypeScript, Swift and Python implementations.',
         'Native SwiftUI watchOS companion app and an encrypted on-device database.',
-        'Optional FastAPI backend for encrypted sync, plus Python research pipelines for signal processing and gesture recognition.'],
+        'Python research pipelines for signal processing and gesture recognition.'],
    stack:'React Native (Expo), TypeScript, SwiftUI, FastAPI, PostgreSQL, Python',
    tags:['s','e'], links:[['Code on GitHub','https://github.com/rmanna80/Threshold']],
    rank:{all:10,software:10,security:11,embedded:5}}
 ];
-
 const VIEW = {
   all:{tag:null, intro:'Computer science graduate and founder. I build complete systems: autonomy software tested in flight simulation, security tools for Windows and Linux, mobile apps on the App Store, and the circuit boards some of it runs on.'},
   software:{tag:'s', intro:'Computer science graduate and founder with two App Store releases, a local-first AI platform for wealth advisors and reproducible GPU research. I care most about reliable, well-tested backend software.'},
@@ -436,139 +467,303 @@ const VIEW = {
   embedded:{tag:'e', intro:'I work across the hardware and software boundary: PX4 autonomy in simulation, BLE and NFC circuit board design, GPU power and thermal measurement on real hardware, and orbital mechanics from first principles.'}
 };
 const TAGN = {s:'Software', c:'Security', e:'Embedded and flight'};
+const COL = {s:'#6d98ff', c:'#ff6b57', e:'#2fd5c1'};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId = id => P.find(p => p.id === id);
 
 const cardsEl = document.getElementById('cards');
+const indexEl = document.getElementById('index');
 const introEl = document.getElementById('intro');
 let view = 'all';
 
 function card(p, lead, tag){
-  const tags = p.tags.map(t => `<i class="${t===tag?'on':''}">${TAGN[t]}</i>`).join('');
-  const links = p.links.map(([t,u]) => u ? `<a href="${esc(u)}">${esc(t)}</a>` : `<span style="color:var(--mute)">${esc(t)}</span>`).join('');
+  const c = COL[tag && p.tags.includes(tag) ? tag : p.tags[0]];
+  const tags = p.tags.map(t => `<i class="${t===tag?'on':''}" style="--c:${COL[t]}">${TAGN[t]}</i>`).join('');
+  const links = p.links.map(([t,u]) => u ? `<a href="${esc(u)}">${esc(t)}</a>` : `<span class="pv">${esc(t)}</span>`).join('');
+  const flow = `<div class="flow"><small>How it fits together</small><ol>${p.flow.map(f=>`<li>${esc(f)}</li>`).join('<li class="ar" aria-hidden="true">→</li>')}</ol></div>`;
   const head = `<div class="tags">${tags}</div><h3>${esc(p.name)}</h3><p class="kind">${esc(p.kind)}</p>
     <div class="meta"><span>${esc(p.role)}</span><span class="st ${p.live?'live':''}">${esc(p.status)}</span></div>
     <p>${esc(p.text)}</p>`;
   const body = `<ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     <div class="stack"><b>Built with</b> ${esc(p.stack)}</div><div class="foot">${links}</div>`;
   return lead
-    ? `<article class="card lead" id="p-${p.id}"><div class="l">${head}</div><div class="r">${body}</div></article>`
-    : `<article class="card" id="p-${p.id}">${head}${body}</article>`;
+    ? `<article class="card lead" id="p-${p.id}" style="--c:${c}"><div class="l">${head}${flow}</div><div class="r">${body}</div></article>`
+    : `<article class="card" id="p-${p.id}" style="--c:${c}">${head}${flow}${body}</article>`;
 }
 
+function ordered(){ return P.slice().sort((a,b)=>a.rank[view]-b.rank[view]); }
 function render(){
   const tag = VIEW[view].tag;
-  const list = P.slice().sort((a,b)=>a.rank[view]-b.rank[view]);
+  const list = ordered();
   cardsEl.innerHTML = list.map((p,i)=>card(p, i===0 || (i===list.length-1 && list.length%2===0), tag)).join('');
+  indexEl.innerHTML = list.map(p => `<a href="#p-${p.id}" style="--c:${COL[tag && p.tags.includes(tag) ? tag : p.tags[0]]}"><i></i>${esc(p.name)}</a>`).join('');
   introEl.textContent = VIEW[view].intro;
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v===view)));
-  document.querySelectorAll('.sat').forEach(g => {
-    const p = P.find(x=>x.id===g.dataset.id);
-    const on = !tag || p.tags.includes(tag);
-    g.classList.toggle('on', !!tag && on);
-    g.classList.toggle('off', !on);
-  });
+  showReadout(list[0].id);
 }
 
-function fromHash(){
-  const h = location.hash.slice(1);
-  if (VIEW[h] && h !== view){ view = h; render(); }
+/* ---------- readout and clock ---------- */
+const ro = {box:document.getElementById('readout'), kind:document.getElementById('ro-kind'), name:document.getElementById('ro-name'), st:document.getElementById('ro-status')};
+function showReadout(id){
+  const p = byId(id); if (!p) return;
+  const tag = VIEW[view].tag;
+  ro.box.href = '#p-' + p.id;
+  ro.box.style.setProperty('--c', COL[tag && p.tags.includes(tag) ? tag : p.tags[0]]);
+  ro.kind.textContent = p.tags.map(t=>TAGN[t]).join(' · ');
+  ro.name.textContent = p.name;
+  ro.st.textContent = p.kind;
 }
+const clockEl = document.getElementById('clock');
+const pad = n => String(n).padStart(2,'0');
+function tick(){ const d = new Date(); clockEl.textContent = `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`; }
+tick(); setInterval(tick, 1000);
 
+/* ---------- view switching ---------- */
+function fromHash(){ const h = location.hash.slice(1); if (VIEW[h] && h !== view){ view = h; render(); } }
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-  view = b.dataset.v;
-  render();
+  view = b.dataset.v; render();
   try { history.replaceState(null, '', view==='all' ? location.pathname + location.search : '#'+view); } catch(e) {}
 }));
 addEventListener('hashchange', fromHash);
 
-/* ---------- orbit diagram ---------- */
-const NS = 'http://www.w3.org/2000/svg';
-const svg = document.getElementById('orbits');
-const CX = 320, CY = 300, R = 118;
-const ORB = [
-  {rx:262, ry:64,  rot:-15, spd:0.15, z:'y', sats:['aegis','orbit']},
-  {rx:214, ry:122, rot:26,  spd:-0.11, z:'y', sats:['sentinel','nexus','detail']},
-  {rx:290, ry:34,  rot:5,   spd:0.085, z:'y', sats:['angel','comeback']},
-  {rx:74,  ry:224, rot:-22, spd:0.12, z:'x', sats:['pen','ueic','threshold']}
-];
-const LABEL = {aegis:'AEGIS ONE', orbit:'ORBIT Live', sentinel:'Sentinel', nexus:'NEXUS', detail:'Detail', angel:'Angel', comeback:'Comeback', pen:'Smart pen', ueic:'UEIC', threshold:'Threshold'};
-
-function pos(o, t){
-  const x0 = o.rx*Math.cos(t), y0 = o.ry*Math.sin(t);
-  const a = o.rot*Math.PI/180, c = Math.cos(a), s = Math.sin(a);
-  const depth = o.z==='y' ? Math.sin(t) : Math.cos(t);
-  return {x: CX + x0*c - y0*s, y: CY + x0*s + y0*c, back: depth < 0};
-}
-function half(o, start){
-  let d = '';
-  for (let i=0;i<=60;i++){ const p = pos(o, start + Math.PI*i/60); d += (i?'L':'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }
-  return d;
-}
-const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
-
-const stars = document.getElementById('stars');
-let seed = 7;
-const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
-for (let i=0;i<70;i++){
-  const x = rnd()*640, y = rnd()*600;
-  if (Math.hypot(x-CX, y-CY) < R+20) continue;
-  mk('circle', {cx:x.toFixed(1), cy:y.toFixed(1), r:(rnd()*1.3+0.3).toFixed(2), fill:'#c9d6ff', 'fill-opacity':(rnd()*0.5+0.15).toFixed(2)}, stars);
-}
-
-const back = document.getElementById('back'), front = document.getElementById('front'), satsG = document.getElementById('sats');
-const sats = [];
-ORB.forEach(o => {
-  const bs = o.z==='y' ? Math.PI : Math.PI/2;
-  mk('path', {d:half(o, bs), fill:'none', stroke:'#7f9cff', 'stroke-opacity':'.22', 'stroke-width':'1.3', 'stroke-dasharray':'3 6'}, back);
-  mk('path', {d:half(o, bs+Math.PI), fill:'none', stroke:'#7f9cff', 'stroke-opacity':'.5', 'stroke-width':'1.5'}, front);
-  o.sats.forEach((id, i) => {
-    const g = mk('g', {class:'sat', 'data-id':id, tabindex:'0', role:'link', 'aria-label':'Jump to ' + LABEL[id]}, satsG);
-    mk('circle', {class:'halo', r:'13'}, g);
-    mk('circle', {class:'dot', r:'5.5'}, g);
-    mk('rect', {x:'-22', y:'-22', width:'44', height:'44', fill:'transparent'}, g);
-    const tx = mk('text', {x:'14', y:'6'}, g);
-    tx.textContent = LABEL[id];
-    const go = () => { const el = document.getElementById('p-'+id); if (el) el.scrollIntoView({block:'start'}); };
-    g.addEventListener('click', go);
-    g.addEventListener('keydown', e => { if (e.key==='Enter' || e.key===' '){ e.preventDefault(); go(); } });
-    sats.push({o, g, tx, t: (i/o.sats.length)*Math.PI*2 + o.rot/40});
-  });
-});
-
-function place(){
-  for (const s of sats){
-    const p = pos(s.o, s.t);
-    const hidden = p.back && Math.hypot(p.x-CX, p.y-CY) < R + 6;
-    s.g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
-    s.g.style.visibility = hidden ? 'hidden' : 'visible';
-    const right = p.x < 470;
-    s.tx.setAttribute('x', right ? '14' : '-14');
-    s.tx.setAttribute('text-anchor', right ? 'start' : 'end');
-  }
-}
-
+/* ---------- globe ---------- */
+const LAND = {"step":1.5,"lat0":-82.5,"rows":[31,38,44,50,56,62,68,74,80,86,92,98,103,109,115,120,125,131,136,141,146,151,156,161,165,170,174,178,182,187,190,194,198,201,205,208,211,214,217,219,222,224,226,228,230,232,233,235,236,237,238,239,239,240,240,240,240,240,239,239,238,237,236,235,233,232,230,228,226,224,222,219,217,214,211,208,205,201,198,194,190,187,182,178,174,170,165,161,156,151,146,141,136,131,125,120,115,109,103,98,92,86,80,74,68,62,56,50,44,38,31],"bits":"P9///D/j///g/4X///4P/xf///+A//A/////AD7+Af////wAAP8A/////+AAABgA//////gAAAHAAPf9///wAAAAIAAAH+///wAAAABAAAAB4P//AAAAAACAAAAAgAaAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAgAAAAAAAAPAAAAAAAAAAAAAAAAAAMAAAAAAAAB8AAAAAAAAAAAAAAAAAAEAAAAAAAAA+AAAAAAAAAAAAAAAAAQAIAAAAAAAAA/AAAAAAAAAAAAAAAAAAABAAAAAAAAAH8AAAAAAAAAAAAAAAAAEAAwAAAAAAAAB/wAAAAAAAAAAAAAAAAD4ACAAAAAAAAAB/gAAAAAAAAAAAAAAAAB+AAAAAAAAAAAAP/AAAAAADAAAAAAAADAD+AAAAAAAAAAAAH/wAAAAAB+AAAAAAAA+D/wAAAAAAAAAAAAP/gAAAAAB+AAAAAAAA///8AAAAAAAAAAAAD/8AAAAAAf4AAAAAAAH///wAAAAAAAAAAAAH/8AAAAAA/4AAAAAAAH///wAAAAAAAAAAAAB//AAAAAAP/gAAAAAAA////AAAAAAAAAAAAAD//AAAAAAf/gQAAAAAAf///gAAAAAAAAAAAAA//4AAAAAH/8GAAAAAAH///4AAAAAAAAAAAAAD//4AAAAAP/4OAAAAAAH///wAAAAAAAAAAAAAD//+AAAAAP/8HAAAAAAA///4AgAAAAAAAAAAAAf//wAAAAB//gcAAAAAAAf//AAAAAAAAAAAAAAB///gAAAAH//w4AAAAAAAf/+AAAgAAAAAAAAAAD///wAAAAB//8eAAAAAAAD/nAAAAAAAAAAAAAAB///+AAAAAP//w4AAAAAAAP8cAAAAAAAAAAAAAAH///8AAAAAf//ggAAAAAAAD4gAAAAAAAAAAAAAAP///8AAAAAf//gAAAAAAAAAwQAAAAAAAAAAAAAAH////AAAAAH//wAAAAAAAAAAAAAAAAAAAAAAAAAB////4AAAAB//+AAAAAAAAUgBkAAAAAAAAAAAAAAf////gAAAAP//wAAAAAAB4AAfwAAAAAAAAAAAAAB////+AAAAAf//AAAAAAAAAAA/QAAAAAAAAAAAAAD////4AAAAB///AAAAAAAwAgH8IAAAAAAAAAAAAAH////gAAAAD///AAAAAABz7hfwAAAAAAAAAAAAAAH///4AAAAAH///gAAAAADj7gwAAAAAAAAAAAAAAAH///AAAAAAH///wAAAAAHD4gAAAAAAAAAAAAAAAAD///AAAAAAH///4AAAAAHj8AAAAAAAAAAAAAAAAAB//+AAAAAAH///8AAAAAPA8AAAAAAAAAAAAAAAAAB//8AAAAEA////8AAAAA2A4AAAAAAAAAAAAAAAAAD//AAAAAf7////8AAAAAMAwgAAAAAAAAAAAAAAAAv/4AAAAD//////4AABABgADAAAAAAAAAAAAAAAAPf/AAAAAf//////gAAoAIAAIAAAAAAAAAAAAAAACB/gAAAAP//////8AAMAAOAMAAAAAAAAAAAAAAABgIAAAAAH//////AAAHAAvgEAAAAAAAAAAAAAAAHwAAAAAAH//////wAAOAB/AEAAAAAAAAAAAAAAA/AAAAAAAf/////z4AA8AH8BAAAAAAAAAAAAAAA/gAAAAAAD/////8/gAPwH/AIAAAAAAAAAAAAAB/wAgAAAAA/////8/8AP4D+AIAAAAAAAAAAAAAH4wBgAAAAB/////z/4Af4P9gAAAAAAAAAAAAAA/DBgAAAAAf////+//gP/H/oAAAAAAAAAAAAAAPgDAAAAAAH/////f/wP///+EAAAAAAAAAAAAC/AAAAAAAAP////5/+B////+QAAAAAAAAAAAAv4AAAAAAAB////+/4f/////wAAAAAAAAAAABv4AgAAAAAB////7/n//////gAAAAAAAAAAAL/gEAAAAAAH/////3//////4AAAAAAAAAAAL//cAAAAAAH/////v//////gAAAAAAAAAAB///gAAAAAA//54f///////4AAAAAAAAAAB///wAAAAAA//AA////////BgAAAAAAAAA///+AAAAAAP/AAP///////A8AAAAAAAAD///+AAAAAAD8AB///////4xwAAAAAAAB////AAAAAB4BE////////xBAAAAAAAAP///8AAAAAPABv///////xgQAAAAAAAP///8AAAAA+E3////////8CAAAAAAAH////AAAAAfhvkP//////4AAAAAAAAf///4AAAAG+34P///////GAAAAAAA/////AAAAD+/l///////8AAAAAAAP///+AAAAD//7///////wAAAAAAD////HAAAH//////////wAAAAAAf///4QAAAP/////////4AAAAAA/////AAAD//////////AAAAAA///v+AAAs/////////wQAAAA///v+AAAsf///////4DAAAAf//x+AAAIQ///////wGAAIB//4PgAAGDf//////wOAAwP/+D8AAAD3//////4EAH7//wOAAAA8///////zAH///wYDAAHv///////4D///wMOAAO////////D///94cGA////////5///448MB+//////+f//85+AB//////+H//7x/AD4P////hwHPx/ADAP//+AAP7h/AAA//mAAGPD+AAQ/oAAAzD+AAh4IAADv8AADgAACv4IAAAAB34wCAAA/wAAAAbgAAA"};
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let running = !still, last = 0, raf = 0, paused = false;
+const D = Math.PI/180;
+const canvas = document.getElementById('globe');
+const ctx = canvas.getContext('2d');
+const sky = document.getElementById('sky');
+
+const land = (() => {
+  const raw = atob(LAND.bits), out = [];
+  let k = 0;
+  LAND.rows.forEach((n, i) => {
+    const lat = (LAND.lat0 + i*LAND.step) * D;
+    for (let j = 0; j < n; j++, k++){
+      if ((raw.charCodeAt(k>>3) >> (7-(k&7))) & 1){
+        const lon = (-180 + (j+0.5)*360/n) * D;
+        out.push(Math.cos(lat)*Math.sin(lon), Math.sin(lat), Math.cos(lat)*Math.cos(lon));
+      }
+    }
+  });
+  return new Float32Array(out);
+})();
+
+const ORB = [
+  {r:1.40, inc:58,  raan:-25, spd:0.20,  sats:['aegis','orbit']},
+  {r:1.62, inc:-30, raan:35,  spd:-0.14, sats:['sentinel','nexus','detail']},
+  {r:1.84, inc:14,  raan:-70, spd:0.10,  sats:['angel','comeback']},
+  {r:1.24, inc:86,  raan:15,  spd:0.17,  sats:['pen','ueic','threshold']}
+];
+const LBL = {aegis:'AEGIS ONE', orbit:'ORBIT Live', sentinel:'Sentinel', nexus:'NEXUS', detail:'Detail', angel:'Angel', comeback:'Comeback', pen:'Smart pen', ueic:'UEIC', threshold:'Threshold'};
+const sats = [];
+ORB.forEach(o => o.sats.forEach((id, i) => sats.push({id, o, t: i*2*Math.PI/o.sats.length + o.raan*D})));
+
+const TILT = 22*D, ct = Math.cos(TILT), st = Math.sin(TILT);
+const L = (() => { const v = [-0.55, 0.5, 0.67], m = Math.hypot(...v); return v.map(x=>x/m); })();
+const HOME = {lat:35.0*D, lon:-79.8*D};
+let W = 0, H = 0, R = 0, CX = 0, CY = 0, DPR = 1, rot = 1.0, bg = null, narrow = false;
+
+function cam(x, y, z){ return [x, y*ct - z*st, y*st + z*ct]; }
+function earth(x, y, z){ const c = Math.cos(rot), s = Math.sin(rot); return cam(x*c + z*s, y, -x*s + z*c); }
+function orbitPt(o, t){
+  const i = o.inc*D, w = o.raan*D;
+  const x = Math.cos(t), z0 = Math.sin(t);
+  const y = -z0*Math.sin(i), z = z0*Math.cos(i);
+  const xx = x*Math.cos(w) + z*Math.sin(w), zz = -x*Math.sin(w) + z*Math.cos(w);
+  return cam(xx*o.r, y*o.r, zz*o.r);
+}
+const scr = (p) => [CX + p[0]*R, CY - p[1]*R];
+
+function size(){
+  const r = sky.getBoundingClientRect();
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.round(r.width*DPR); H = Math.round(r.height*DPR);
+  if (!W || !H) return;
+  canvas.width = W; canvas.height = H;
+  narrow = W/DPR < 480;
+  R = Math.min(W, H)*(narrow ? 0.25 : 0.262); CX = W/2; CY = H*(narrow ? 0.42 : 0.46);
+  bg = document.createElement('canvas'); bg.width = W; bg.height = H;
+  const g = bg.getContext('2d');
+  let seed = 11; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 160; i++){
+    const x = rnd()*W, y = rnd()*H;
+    if (Math.hypot(x-CX, y-CY) < R*1.15) continue;
+    g.fillStyle = `rgba(205,218,255,${(rnd()*0.55+0.12).toFixed(2)})`;
+    const s = (rnd()*1.3+0.4)*DPR; g.fillRect(x, y, s, s);
+  }
+  const atm = g.createRadialGradient(CX, CY, R*0.96, CX, CY, R*1.22);
+  atm.addColorStop(0, 'rgba(95,140,255,.42)'); atm.addColorStop(0.35, 'rgba(79,125,255,.14)'); atm.addColorStop(1, 'rgba(79,125,255,0)');
+  g.fillStyle = atm; g.beginPath(); g.arc(CX, CY, R*1.22, 0, 7); g.fill();
+  draw(0);
+}
+
+const SH = ['rgba(120,150,220,.16)','rgba(140,170,235,.28)','rgba(160,188,245,.42)','rgba(182,205,250,.58)','rgba(205,222,255,.76)','rgba(232,240,255,.95)'];
+const buckets = SH.map(() => []);
+let hover = null, shown = [], boxes = [];
+
+function line(pts, front, style, width){
+  ctx.strokeStyle = style; ctx.lineWidth = width*DPR; ctx.beginPath();
+  let on = false;
+  for (const p of pts){
+    const vis = front ? p[2] >= 0 : p[2] < 0;
+    const [x, y] = scr(p);
+    if (vis){ if (on) ctx.lineTo(x, y); else { ctx.moveTo(x, y); on = true; } } else on = false;
+  }
+  ctx.stroke();
+}
+
+function drawSat(s, p, front){
+  const [x, y] = scr(p);
+  const prj = byId(s.id), tag = VIEW[view].tag;
+  const match = !tag || prj.tags.includes(tag);
+  const col = COL[tag && match ? tag : prj.tags[0]];
+  const hot = hover === s.id;
+  ctx.globalAlpha = match ? (front ? 1 : 0.55) : 0.25;
+  for (let k = 1; k <= 8; k++){
+    const q = orbitPt(s.o, s.t - Math.sign(s.o.spd)*k*0.045);
+    if ((q[2] >= 0) !== front) continue;
+    const [qx, qy] = scr(q);
+    ctx.fillStyle = col; ctx.globalAlpha = (match ? (front ? 0.5 : 0.3) : 0.12) * (1 - k/9);
+    ctx.beginPath(); ctx.arc(qx, qy, (2.6 - k*0.2)*DPR, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = match ? (front ? 1 : 0.55) : 0.25;
+  ctx.fillStyle = col; ctx.globalAlpha *= 0.28;
+  ctx.beginPath(); ctx.arc(x, y, (hot ? 16 : 11)*DPR, 0, 7); ctx.fill();
+  ctx.globalAlpha = match ? (front ? 1 : 0.55) : 0.25;
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, (hot ? 5.5 : 4.2)*DPR, 0, 7); ctx.fill();
+  ctx.strokeStyle = col; ctx.lineWidth = 2*DPR; ctx.stroke();
+  ctx.globalAlpha = 1;
+  const occluded = !front && Math.hypot(p[0], p[1]) < 1;
+  if (!occluded) shown.push({id:s.id, x, y, front, match});
+}
+
+function drawLabel(o){
+  const {id, x, y, front, match} = o, hot = hover === id;
+  ctx.globalAlpha = match ? (front ? 1 : 0.6) : 0.3;
+  const fs = (W/DPR < 480 ? 12.5 : 14)*DPR;
+  ctx.font = `600 ${fs}px Inter, system-ui, sans-serif`;
+  const right = x < W*0.72;
+  ctx.textAlign = right ? 'left' : 'right'; ctx.textBaseline = 'middle';
+  const tx = x + (right ? 12 : -12)*DPR;
+  const w = ctx.measureText(LBL[id]).width, bx = right ? tx : tx - w, m = 5*DPR;
+  if (boxes.some(b => b[4] !== id && bx < b[0]+b[2]+m && bx+w+m > b[0] && y-fs/2-m < b[1]+b[3] && y+fs/2+m > b[1])){ ctx.globalAlpha = 1; return; }
+  boxes.push([bx, y-fs/2, w, fs]);
+  ctx.lineWidth = 4*DPR; ctx.strokeStyle = 'rgba(6,7,11,.9)'; ctx.lineJoin = 'round';
+  ctx.strokeText(LBL[id], tx, y);
+  ctx.fillStyle = hot ? '#fff' : '#e2e8f5'; ctx.fillText(LBL[id], tx, y);
+  ctx.globalAlpha = 1;
+}
+
+function draw(ts){
+  if (!W) return;
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(bg, 0, 0);
+  shown = [];
+  const sp = sats.map(s => [s, orbitPt(s.o, s.t)]);
+  const paths = ORB.map(o => { const a = []; for (let i = 0; i <= 160; i++) a.push(orbitPt(o, i*2*Math.PI/160)); return a; });
+  paths.forEach(a => line(a, false, 'rgba(130,160,255,.20)', 1.1));
+  sp.forEach(([s, p]) => { if (p[2] < 0) drawSat(s, p, false); });
+
+  /* globe body drawn over the far side of the orbits */
+  ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, R, 0, 7); ctx.clip();
+  const sea = ctx.createRadialGradient(CX - R*0.42, CY - R*0.38, R*0.05, CX, CY, R*1.05);
+  sea.addColorStop(0, '#2a4fb0'); sea.addColorStop(0.45, '#13265f'); sea.addColorStop(0.8, '#081230'); sea.addColorStop(1, '#040817');
+  ctx.fillStyle = sea; ctx.fillRect(CX-R, CY-R, 2*R, 2*R);
+  /* graticule */
+  ctx.strokeStyle = 'rgba(150,180,255,.12)'; ctx.lineWidth = 1*DPR;
+  for (let la = -60; la <= 60; la += 30){
+    const pts = []; for (let i = 0; i <= 96; i++){ const lo = i*2*Math.PI/96; pts.push(earth(Math.cos(la*D)*Math.sin(lo), Math.sin(la*D), Math.cos(la*D)*Math.cos(lo))); }
+    line(pts, true, 'rgba(150,180,255,.12)', 1);
+  }
+  for (let lo = 0; lo < 360; lo += 30){
+    const pts = []; for (let i = 0; i <= 64; i++){ const la = -90 + i*180/64; pts.push(earth(Math.cos(la*D)*Math.sin(lo*D), Math.sin(la*D), Math.cos(la*D)*Math.cos(lo*D))); }
+    line(pts, true, 'rgba(150,180,255,.12)', 1);
+  }
+  /* land */
+  buckets.forEach(b => b.length = 0);
+  const c = Math.cos(rot), s = Math.sin(rot);
+  for (let i = 0; i < land.length; i += 3){
+    const x0 = land[i], y0 = land[i+1], z0 = land[i+2];
+    const x = x0*c + z0*s, z1 = -x0*s + z0*c;
+    const y = y0*ct - z1*st, z = y0*st + z1*ct;
+    if (z <= 0.02) continue;
+    const lit = x*L[0] + y*L[1] + z*L[2];
+    const b = Math.max(0, Math.min(5, Math.floor((lit*0.85 + 0.25)*6)));
+    buckets[b].push(CX + x*R, CY - y*R, (0.9 + z*1.1)*DPR);
+  }
+  buckets.forEach((b, k) => {
+    ctx.fillStyle = SH[k]; ctx.beginPath();
+    for (let i = 0; i < b.length; i += 3){ const r = b[i+2]; ctx.rect(b[i]-r/2, b[i+1]-r/2, r, r); }
+    ctx.fill();
+  });
+  /* night side */
+  const night = ctx.createRadialGradient(CX + L[0]*R*0.9, CY - L[1]*R*0.9, R*0.2, CX, CY, R*1.25);
+  night.addColorStop(0, 'rgba(3,5,12,0)'); night.addColorStop(0.55, 'rgba(3,5,12,.12)'); night.addColorStop(1, 'rgba(3,5,12,.55)');
+  ctx.fillStyle = night; ctx.fillRect(CX-R, CY-R, 2*R, 2*R);
+  /* home base */
+  const hp = earth(Math.cos(HOME.lat)*Math.sin(HOME.lon), Math.sin(HOME.lat), Math.cos(HOME.lat)*Math.cos(HOME.lon));
+  if (hp[2] > 0.08){
+    const [hx, hy] = scr(hp);
+    const pulse = still ? 0.5 : (ts/1600) % 1;
+    ctx.strokeStyle = `rgba(255,107,87,${(1-pulse)*0.8})`; ctx.lineWidth = 1.5*DPR;
+    ctx.beginPath(); ctx.arc(hx, hy, (4 + pulse*12)*DPR, 0, 7); ctx.stroke();
+    ctx.fillStyle = '#ff6b57'; ctx.beginPath(); ctx.arc(hx, hy, 3.4*DPR, 0, 7); ctx.fill();
+    ctx.font = `600 ${12*DPR}px Inter, system-ui, sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3.5*DPR; ctx.strokeStyle = 'rgba(6,7,11,.85)'; ctx.strokeText('Home base · NC', hx + 9*DPR, hy);
+    ctx.fillStyle = '#ffd2cb'; ctx.fillText('Home base · NC', hx + 9*DPR, hy);
+  }
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(160,190,255,.35)'; ctx.lineWidth = 1.2*DPR; ctx.beginPath(); ctx.arc(CX, CY, R, 0, 7); ctx.stroke();
+
+  paths.forEach(a => line(a, true, 'rgba(140,170,255,.5)', 1.4));
+  sp.forEach(([s, p]) => { if (p[2] >= 0) drawSat(s, p, true); });
+  boxes = shown.map(o => [o.x-7*DPR, o.y-7*DPR, 14*DPR, 14*DPR, o.id]);
+  shown.slice().sort((a,b) => (b.id===hover)-(a.id===hover) || b.front-a.front || b.match-a.match).forEach(drawLabel);
+}
+
+let raf = 0, last = 0;
 function frame(ts){
-  const dt = last ? Math.min((ts-last)/1000, 0.05) : 0;
-  last = ts;
-  if (!paused) for (const s of sats) s.t += s.o.spd*dt;
-  place();
+  const dt = last ? Math.min((ts - last)/1000, 0.05) : 0; last = ts;
+  rot += dt*0.07;
+  if (!hover) for (const s of sats) s.t += s.o.spd*dt;
+  draw(ts);
   raf = requestAnimationFrame(frame);
 }
-satsG.addEventListener('pointerenter', () => { paused = true; });
-satsG.addEventListener('pointerleave', () => { paused = false; });
-satsG.addEventListener('focusin', () => { paused = true; });
-satsG.addEventListener('focusout', () => { paused = false; });
 
-place();
-const skyObserver = new IntersectionObserver(entries => {
-  for (const e of entries){
-    if (e.isIntersecting && running && !raf){ last = 0; raf = requestAnimationFrame(frame); }
-    else if (!e.isIntersecting && raf){ cancelAnimationFrame(raf); raf = 0; }
+function hit(e){
+  const r = canvas.getBoundingClientRect();
+  const x = (e.clientX - r.left)*DPR, y = (e.clientY - r.top)*DPR;
+  let best = null, bd = 26*DPR;
+  for (const s of shown){ const d = Math.hypot(s.x - x, s.y - y); if (d < bd){ bd = d; best = s.id; } }
+  return best;
+}
+canvas.addEventListener('pointermove', e => {
+  const h = hit(e);
+  if (h !== hover){ hover = h; canvas.style.cursor = h ? 'pointer' : 'default'; showReadout(h || ordered()[0].id); if (still) draw(0); }
+});
+canvas.addEventListener('pointerleave', () => { hover = null; showReadout(ordered()[0].id); if (still) draw(0); });
+canvas.addEventListener('click', e => { const h = hit(e); if (h){ const el = document.getElementById('p-'+h); if (el) el.scrollIntoView({block:'start'}); } });
+
+const skyResize = new ResizeObserver(size);
+skyResize.observe(sky);
+const skySeen = new IntersectionObserver(entries => {
+  for (const en of entries){
+    if (en.isIntersecting && !still && !raf){ last = 0; raf = requestAnimationFrame(frame); }
+    else if (!en.isIntersecting && raf){ cancelAnimationFrame(raf); raf = 0; }
   }
 });
-skyObserver.observe(svg);
+skySeen.observe(sky);
+if (document.fonts) document.fonts.ready.then(() => { if (still) draw(0); });
+
+/* ---------- nav highlight ---------- */
+const navLinks = [...document.querySelectorAll('nav .links a')];
+const spy = new IntersectionObserver(entries => {
+  for (const en of entries) if (en.isIntersecting){
+    navLinks.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id)));
+  }
+}, {rootMargin:'-45% 0px -50% 0px'});
+['work','approach','experience','skills','contact'].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
 
 const h0 = location.hash.slice(1);
 if (VIEW[h0]) view = h0;
