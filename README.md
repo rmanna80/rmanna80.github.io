@@ -1,21 +1,28 @@
 # Ryan Manna — personal website
 
-My portfolio site: projects, experience, skills and contact details in one self-contained `index.html` (no build step).
+My portfolio, told as a scroll-driven 3D story: a particle portrait on a turntable, chapter titles that rotate in, and particles that reshape into an object for each part of my work.
 
-## Role views
+Everything is in `index.html`, with `three.min.js` (three.js r128) beside it. There is no build step.
 
-The page can open on the view that fits the job I'm applying for:
+## Chapters
 
-| Link | Shows first |
+Each chapter has its own link, for example `/#aegis` opens on AEGIS ONE.
+
+| Link | Chapter |
 | --- | --- |
-| `/` | All work |
-| `/#software` | Software engineering |
-| `/#security` | Security engineering |
-| `/#embedded` | Embedded, firmware and flight software |
+| `/#intro` | Intro |
+| `/#elon` | Elon soccer and degrees |
+| `/#police` | Burlington Police Department |
+| `/#angel` | Angel |
+| `/#comeback` | Comeback Technologies |
+| `/#sentorin` | Sentorin |
+| `/#aegis` | AEGIS ONE |
+| `/#research` | ORBIT Live and UEIC |
+| `/#now` | Now and contact |
 
 ## Editing
 
-Projects live in the `P` array near the bottom of `index.html`. Each entry has its text, bullet points, stack, links, the views it belongs to (`tags`: `s` software, `c` security, `e` embedded) and its position in each view (`rank`).
+Chapter text lives in the `<section class="ch">` blocks. Each section's `data-shape` picks its particle object, `data-title` sets the 3D title on the turntable and `data-mode` sets the dark or light page.
 
 ## Hosting
 
