@@ -2,7 +2,7 @@
 
 My portfolio, told as a scroll-driven 3D story: a particle portrait on a turntable, chapter titles that rotate in, and particles that reshape into an object for each part of my work.
 
-Everything is in `index.html`, with `three.min.js` (three.js r128) beside it. There is no build step.
+Everything is in `index.html`, with `three.min.js` (three.js r128) beside it and `og.png` as the link-preview image. There is no build step. The page also prints cleanly as a plain text version.
 
 ## Chapters
 
@@ -18,6 +18,7 @@ Each chapter has its own link, for example `/#aegis` opens on AEGIS ONE.
 | `/#sentorin` | Sentorin |
 | `/#aegis` | AEGIS ONE |
 | `/#research` | ORBIT Live and UEIC |
+| `/#skills` | Skills and how I work |
 | `/#now` | Now and contact |
 
 ## Editing
